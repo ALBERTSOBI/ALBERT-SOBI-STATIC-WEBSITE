@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Albert Sobi — Portfolio</title>
+  <link rel="icon" href="https://media.licdn.com/dms/image/v2/D5635AQHXA-qzC-nCLQ/profile-framedphoto-shrink_400_400/profile-framedphoto-shrink_400_400/0/1725775244071?e=1755241200&v=beta&t=jWJ8fwk0-kJ158TSS703yCHQnY4rX6q3BPzNDDyAywI" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Typed.js (for typing effect) -->
+
+  <style>
+    :root{
+      --bg-1: #071029; /* deep navy */
+      --bg-2: #081627;
+      --accent: #00ffd5;
+      /* made muted lighter for better readability */
+      --muted: rgba(230,238,248,0.92);
+      --muted-dim: rgba(230,238,248,0.72);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,255,213,0.04), transparent), linear-gradient(180deg,var(--bg-1), var(--bg-2));
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:80px;
+    }
+
+    /* Glass navbar */
+    .navbar-glass{
+      backdrop-filter: blur(8px) saturate(120%);
+      background: linear-gradient(180deg, rgba(10,14,22,0.80), rgba(10,14,22,0.55));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 6px 25px rgba(2,6,23,0.6);
+    }
+    .navbar .nav-link{color:var(--muted-dim); margin-right:12px}
+    .navbar .nav-link:hover{color:var(--accent)}
+    .navbar-brand{color:#fff; font-weight:700}
+
+    /* Hero */
+    .hero{min-height:68vh;display:flex;align-items:center;position:relative;overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns: 1fr 1fr; gap:2rem; align-items:center}
+
+    .card-glass{
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+      border:1px solid var(--glass-border);
+      padding:1.6rem;
+      border-radius:16px;
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      color:var(--muted);
+    }
+
+    /* ensure headings and primary text are bright */
+    .card-glass h1, .card-glass h2, .card-glass h3, .card-glass h5, .card-glass p, .card-glass li { color: #eaf6ff }
+    .card-glass .text-muted { color: var(--muted-dim) !important }
+
+    .profile-pill{width:220px; height:220px; border-radius:18px; overflow:hidden; display:inline-block; box-shadow: 0 10px 40px rgba(0,255,213,0.08); border: 1px solid rgba(0,255,213,0.06)}
+    .profile-pill img{width:100%; height:100%; object-fit:cover}
+
+    h1.display-4{font-weight:700; letter-spacing:-0.02em}
+    .typed-cursor{color:var(--accent) !important}
+
+    .cta-btn{background: linear-gradient(90deg,var(--accent), #00e6c5); color:#001; font-weight:700; border-radius:999px; padding:0.55rem 1.1rem; min-height:44px; box-shadow: 0 12px 30px rgba(0,255,213,0.07);}
+    .cta-btn-outline{border:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--muted); border-radius:999px; padding:0.55rem 1rem; min-height:44px;}
+
+    /* Projects */
+    .project-card{overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,0.03)}
+    .project-card .overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.55)); display:flex; align-items:flex-end; padding:1rem; transition:transform .45s cubic-bezier(.2,.9,.3,1); color:#fff}
+    .project-card:hover .overlay{transform:translateY(-6px)}
+
+    /* Skills */
+    .skill-row{display:flex; align-items:center; justify-content:space-between}
+    .skill-name{font-weight:600}
+    .skill-bar{height:10px; background: rgba(255,255,255,0.06); border-radius:999px; overflow:hidden}
+    .skill-fill{height:100%; border-radius:999px; background:linear-gradient(90deg,var(--accent), #00bfa7); width:0%; transition:width .9s cubic-bezier(.2,.9,.3,1)}
+
+    /* Footer */
+    footer{padding:3rem 1rem; margin-top:3rem; background:transparent; text-align:center; color:var(--muted-dim)}
+
+    /* Floating contact */
+    .floating-contact{position:fixed; right:22px; bottom:22px; z-index:9999}
+    .floating-contact .btn{border-radius:50%; width:56px; height:56px; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px rgba(0,0,0,0.6); background:linear-gradient(180deg,var(--accent), #00e6c5); color:#001}
+
+    /* responsive */
+    @media (max-width: 991px){.hero-grid{grid-template-columns:1fr; text-align:center} .profile-pill{margin:0 auto}}
+
+    /* subtle animated background blobs */
+    .blob{position:absolute; filter:blur(50px); opacity:0.12; mix-blend-mode: screen}
+    .blob.b1{width:520px;height:520px;background:radial-gradient(circle at 30% 30%, #00ffd5, transparent); left:-120px; top:-80px}
+    .blob.b2{width:420px;height:420px;background:radial-gradient(circle at 70% 70%, #5b8bff, transparent); right:-120px; bottom:-80px}
+
+    /* Form and controls readability */
+    .form-control{background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.06)}
+    .form-control::placeholder{color:rgba(230,238,248,0.55)}
+
+    /* links inside cards */
+    a.text-decoration-none { color: var(--muted) }
+    a.text-decoration-none:hover { color: var(--accent) }
+
+    /* small tweaks for icon contrast */
+    .fab, .fas { color: var(--accent) }
+
+    /* Fix: floating contact button icon should be visible (override global icon color) */
+    .floating-contact .btn { border-radius:50%; width:56px; height:56px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,var(--accent), #00e6c5); box-shadow:0 12px 30px rgba(0,0,0,0.6); }
+    .floating-contact .btn i { color: #001 !important; font-size:1.15rem; }
+    .floating-contact .btn:hover i { transform:translateY(-1px); }
+
+
+    /* CENTER BUTTONS & OVERLAY */
+    .project-card .overlay > div { width:100%; display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:center; padding:1rem; }
+    .project-card .overlay .mt-2{ display:flex; gap:0.6rem; justify-content:center; width:100%;}
+    .hero .text-end .project-card { text-align:center; }
+    .hero .text-end .project-card .d-flex { justify-content:center; }
+    .cta-btn, .cta-btn-outline, .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; }
+
+    /* Improve About section contrast */
+    #about, #about h2, #about p, #about ul, #about li, #about .lead { color:#eaf6ff !important; }
+
+    /* Ensure form labels and controls visible */
+    #contact label, #contact .form-label { color:#eaf6ff !important; }
+
+    /* Reduce overlay darkness on project cards for readability */
+    .project-card .overlay { background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.45)); }
+
+    /* ensure icons centered inside buttons */
+    .btn i.fas, .btn i.fab { margin:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; vertical-align:middle; }
+    .cta-btn i, .cta-btn-outline i { font-size:1.02rem; }
+
+    /* small responsive tweak */
+    @media (max-width:991px){
+      .project-card .overlay > div{padding:1rem;}
+      .hero .text-end{ text-align:center !important;}
+    }
+      .btn-label{display:inline-flex; align-items:center; line-height:1;}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-glass">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="#">Albert Sobi</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"><i class="fas fa-bars" style="color:var(--muted-dim)"></i></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-3"><a class="btn btn-sm cta-btn" href="AlbertSobiJOBResume.pdf" download>Download Resume</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div data-aos="fade-right">
+        <div class="card-glass">
+          <div class="d-flex align-items-start gap-4">
+            <div class="profile-pill">
+              <img src="AlbertPassport.jpg" alt="Albert Sobi">
+            </div>
+            <div>
+              <h1 class="display-4">Hi, I'm <span style="color:var(--accent)">Albert</span></h1>
+              <div style="font-size:1.1rem; margin-top:8px; color:var(--muted-dim)">
+                <span id="typed-text" class="fw-semibold"></span>
+              </div>
+
+              <p class="mt-3 text-muted" style="color:var(--muted-dim)">Electronics & Communication Engineer • Embedded Systems • AI/ML • Finalist at Kerala Startup Mission</p>
+
+              <div class="mt-3 d-flex gap-2 align-items-center">
+                <a class="btn cta-btn" href="AlbertSobiJOBResume.pdf" download><i class="fas fa-file-download me-2"></i><span class="btn-label">Resume</span></a>
+                <a class="btn cta-btn-outline" href="#contact">Contact</a>
+              </div>
+
+              <div class="mt-3 d-flex gap-2 align-items-center" style="color:var(--muted-dim)">
+                <small><i class="fab fa-linkedin fa-lg me-2"></i><a class="text-decoration-none" href="https://www.linkedin.com/in/albert-sobi-87b36b245" target="_blank">LinkedIn</a></small>
+                <small class="ms-3"><i class="fab fa-github fa-lg me-2"></i><a class="text-decoration-none" href="https://github.com/ALBERTSOBI" target="_blank">Github</a></small>
+              </div>
+            </div>
+          </div>
+
+          <!-- quick skills chips -->
+          <div class="mt-4 d-flex flex-wrap gap-2">
+            <span class="badge bg-transparent border border-1" style="color:var(--accent)">ESP32</span>
+            <span class="badge bg-transparent border border-1" style="color:var(--accent)">Python</span>
+            <span class="badge bg-transparent border border-1" style="color:var(--accent)">Computer Vision</span>
+            <span class="badge bg-transparent border border-1" style="color:var(--accent)">PCB Design</span>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <h2>About Me</h2>
+        <p class="lead text-muted" style="color:var(--muted-dim)">I'm an Electronics & Communication Engineering graduate with a minor in Python & Machine Learning. I build embedded systems and AI solutions that bridge the gap between hardware and intelligent software.</p>
+
+        <p style="color:var(--muted-dim)">I enjoy full-cycle product development — from circuit design and PCB layout to firmware, cloud integration and machine learning pipelines. My work focuses on reliability, low-latency systems and explainable AI for healthcare and assistive devices.</p>
+
+        <ul class="list-unstyled mt-3" style="color:var(--muted-dim)">
+          <li><i class="fas fa-check-circle me-2" style="color:var(--accent)"></i>ESP32-based real-time systems</li>
+          <li><i class="fas fa-check-circle me-2" style="color:var(--accent)"></i>ML model deployment and computer vision</li>
+          <li><i class="fas fa-check-circle me-2" style="color:var(--accent)"></i>PCB design & power management</li>
+        </ul>
+      </div>
+
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="card-glass p-4">
+          <h5>Contact</h5>
+          <p class="mb-1">Email: <a href="mailto:sobialbert08@gmail.com" class="text-decoration-none">sobialbert08@gmail.com</a></p>
+          <p class="mb-1">Phone: <a href="tel:+918714141757" class="text-decoration-none">+91 8714141757</a></p>
+          <p class="mb-1">Location: Kottayam / Changanacherry, Kerala, India</p>
+
+          <div class="mt-3 d-flex gap-2">
+            <a class="btn btn-sm cta-btn" href="mailto:sobialbert08@gmail.com"><i class="fas fa-envelope me-2"></i>Send Email</a>
+            <a class="btn btn-sm cta-btn-outline" href="https://www.linkedin.com/in/albert-sobi-87b36b245" target="_blank"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-5 bg-dark">
+  <div class="container" data-aos="fade-up">
+    <h2 class="mb-4">Skills</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card-glass p-4">
+          <h5>Programming & Tools</h5>
+          <p style="color:var(--muted-dim)">Python, C, MATLAB, SQL, Git, Bootstrap</p>
+
+          <div class="mt-3">
+            <div class="skill-row mb-3">
+              <div class="skill-name">Python</div>
+              <div class="skill-percent">80%</div>
+            </div>
+            <div class="skill-bar mb-3"><div class="skill-fill" data-fill="80%"></div></div>
+
+            <div class="skill-row mb-3">
+              <div class="skill-name">C / Embedded C</div>
+              <div class="skill-percent">88%</div>
+            </div>
+            <div class="skill-bar mb-3"><div class="skill-fill" data-fill="88%"></div></div>
+
+            <div class="skill-row mb-3">
+              <div class="skill-name">Machine Learning</div>
+              <div class="skill-percent">85%</div>
+            </div>
+            <div class="skill-bar mb-3"><div class="skill-fill" data-fill="85%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-glass p-4">
+          <h5>Embedded & Hardware</h5>
+          <p style="color:var(--muted-dim)">ESP32, Arduino, PCB design, Power electronics, Signal processing</p>
+
+          <div class="mt-3">
+            <div class="skill-row mb-3">
+              <div class="skill-name">Embedded Systems</div>
+              <div class="skill-percent">92%</div>
+            </div>
+            <div class="skill-bar mb-3"><div class="skill-fill" data-fill="92%"></div></div>
+
+            <div class="skill-row mb-3">
+              <div class="skill-name">Computer Vision</div>
+              <div class="skill-percent">86%</div>
+            </div>
+            <div class="skill-bar mb-3"><div class="skill-fill" data-fill="86%"></div></div>
+
+            <div class="skill-row mb-3">
+              <div class="skill-name">PCB & Soldering</div>
+              <div class="skill-percent">78%</div>
+            </div>
+            <div class="skill-bar mb-3"><div class="skill-fill" data-fill="78%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <h2 class="mb-4">Projects</h2>
+    <div class="row g-4">
+
+      <!-- Project Card 1 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="50">
+        <div class="project-card card-glass p-0">
+          <div style="position:relative;">
+            <img src="SEMS_XAI_PIC.jpg" alt="SEMS" style="width:100%; height:220px; object-fit:cover; display:block">
+            <div class="overlay">
+              <div>
+                <h5>SEMS-XAI</h5>
+                <p class="small" style="color:rgba(255,255,255,0.9)">Explainable AI integrated muscle stimulator with ESP32 & Python GUI</p>
+                <div class="mt-2">
+                  <button class="btn btn-sm cta-btn" data-bs-toggle="modal" data-bs-target="#projectModal1">View</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Card 2 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="120">
+        <div class="project-card card-glass p-0">
+          <div style="position:relative;">
+            <img src="Portable-Inverter-pic.jpg" alt="Inverter" style="width:100%; height:220px; object-fit:cover; display:block">
+            <div class="overlay">
+              <div>
+                <h5>Portable Inverter</h5>
+                <p class="small" style="color:rgba(255,255,255,0.9)">300W inverter with custom PCB and advanced power management</p>
+                <div class="mt-2"><button class="btn btn-sm cta-btn" data-bs-toggle="modal" data-bs-target="#projectModal2">View</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Card 3 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="190">
+        <div class="project-card card-glass p-0">
+          <div style="position:relative;">
+            <img src="Traffic-sign-detection.jpg" alt="Traffic" style="width:100%; height:220px; object-fit:cover; display:block">
+            <div class="overlay">
+              <div>
+                <h5>Traffic Sign Detection</h5>
+                <p class="small" style="color:rgba(255,255,255,0.9)">Real-time ML-based traffic sign detection using CV pipelines</p>
+                <div class="mt-2"><button class="btn btn-sm cta-btn" data-bs-toggle="modal" data-bs-target="#projectModal3">View</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="py-5 bg-dark">
+  <div class="container" data-aos="fade-up">
+    <h2 class="mb-4">Certifications</h2>
+    <ul class="cert-list">
+      <li class="cert-item"><i class="fas fa-certificate"></i><div>Introduction to Machine Learning – NPTEL</div></li>
+      <li class="cert-item"><i class="fas fa-certificate"></i><div>Deep Learning – NPTEL</div></li>
+      <li class="cert-item"><i class="fas fa-certificate"></i><div>Generative AI – Google Cloud</div></li>
+      <li class="cert-item"><i class="fas fa-certificate"></i><div>Embedded Software & Hardware Architecture – Coursera</div></li>
+      <li class="cert-item"><i class="fas fa-certificate"></i><div>Python for Data Science – IBM Coursera</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <h2 class="mb-4">Contact Me</h2>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card-glass p-4">
+          <h5>Send a message</h5>
+          <form id="contactForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input class="form-control" id="name" required placeholder="Your name">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input class="form-control" id="email" type="email" required placeholder="you@example.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" id="message" rows="5" required placeholder="Hi Albert, I would like to ..."></textarea>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn cta-btn" type="submit">Send</button>
+              <button class="btn btn-outline-secondary" type="reset">Reset</button>
+            </div>
+            <small class="form-text" style="color:var(--muted-dim); margin-top:0.6rem">(Form uses mailto fallback; implement a backend or Netlify forms for live messages.)</small>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card-glass p-4">
+          <h5>Quick Info</h5>
+          <p class="mb-1">Email: <a href="mailto:sobialbert08@gmail.com">sobialbert08@gmail.com</a></p>
+          <p class="mb-1">Phone: <a href="tel:+918714141757">+91 8714141757</a></p>
+          <p class="mb-1">Location: Kottayam / Changanacherry, Kerala, India</p>
+
+          <div class="mt-3 d-flex gap-2">
+            <a class="btn btn-sm cta-btn" href="https://www.linkedin.com/in/albert-sobi-87b36b245" target="_blank"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>
+            <a class="btn btn-sm cta-btn-outline" href="https://github.com/ALBERTSOBI" target="_blank"><i class="fab fa-github me-2"></i>Github</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="d-flex justify-content-center gap-3 mb-3">
+      <a href="https://www.linkedin.com/in/albert-sobi-87b36b245" target="_blank" class="text-decoration-none"><i class="fab fa-linkedin fa-2x" style="color:var(--accent)"></i></a>
+      <a href="https://github.com/ALBERTSOBI" target="_blank" class="text-decoration-none"><i class="fab fa-github fa-2x" style="color:var(--accent)"></i></a>
+      <a href="mailto:sobialbert08@gmail.com" class="text-decoration-none"><i class="fas fa-envelope fa-2x" style="color:var(--accent)"></i></a>
+    </div>
+    <p style="color:var(--muted-dim)">© 2025 Albert Sobi — Built with ❤️</p>
+  </div>
+</footer>
+
+<!-- Floating contact button -->
+<div class="floating-contact">
+  <a href="mailto:sobialbert08@gmail.com" class="btn"><i class="fas fa-envelope"></i></a>
+</div>
+
+<!-- PROJECT MODALS -->
+<!-- Modal 1 -->
+<div class="modal fade" id="projectModal1" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">SEMS - Smart Electronic Muscle Stimulator</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="SEMS_XAI_PIC.jpg" alt="SEMS" style="width:100%; height:300px; object-fit:cover; border-radius:8px; margin-bottom:1rem">
+        <p>Built an explainable AI-driven muscle stimulator using ESP32 for real-time control, Python GUI for monitoring, and biphasic stimulation waveforms. Focus areas: safety, latency, and interpretability (XAI).</p>
+        <p><strong>Tech:</strong> ESP32, Python, TensorFlow, PCA/Saliency for XAI, Custom PCB</p>
+      </div>
+      <div class="modal-footer border-0">
+        <a href="AlbertSobiJOBResume.pdf" class="btn cta-btn" download>Download Resume</a>
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2 -->
+<div class="modal fade" id="projectModal2" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Portable Inverter</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="Portable-Inverter-pic.jpg" alt="Inverter" style="width:100%; height:300px; object-fit:cover; border-radius:8px; margin-bottom:1rem">
+        <p>300W portable inverter with custom PCB and advanced power management. Selected as a finalist at Kerala Startup Mission.</p>
+        <p><strong>Tech:</strong> Power electronics, PCB design, Battery management, Embedded firmware</p>
+      </div>
+      <div class="modal-footer border-0">
+        <a href="AlbertSobiJOBResume.pdf" class="btn cta-btn" download>Download Resume</a>
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div class="modal fade" id="projectModal3" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Traffic Sign Detection</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="Traffic-sign-detection.jpg" alt="Traffic" style="width:100%; height:300px; object-fit:cover; border-radius:8px; margin-bottom:1rem">
+        <p>Real-time traffic sign detection using ML and computer vision. Includes SVG-based augmentation and on-device inference experiments.</p>
+        <p><strong>Tech:</strong> OpenCV, TensorFlow Lite, Python, Embedded inference</p>
+      </div>
+      <div class="modal-footer border-0">
+        <a href="AlbertSobiJOBResume.pdf" class="btn cta-btn" download>Download Resume</a>
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script>
+  AOS.init({duration:800, once:true, offset:120});
+
+  // Typed.js
+  const typed = new Typed('#typed-text', {
+    strings: ["Embedded systems engineer.", "AI/ML practitioner.", "ESP32 & Python developer.", "Product-minded maker."],
+    typeSpeed:40, backSpeed:25, backDelay:1400, loop:true
+  });
+
+  // skill fill animation on scroll
+  function animateSkillFills(){
+    document.querySelectorAll('.skill-fill').forEach(el=>{
+      const fill = el.getAttribute('data-fill') || '70%';
+      el.style.width = fill;
+    });
+  }
+  // run after AOS finishes first animation
+  window.addEventListener('load', ()=>{ setTimeout(animateSkillFills, 600); });
+
+  // Contact form handler (mailto fallback)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if(!name || !email || !message){ alert('Please fill all fields.'); return }
+
+    const subject = encodeURIComponent('Portfolio message from ' + name);
+    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+    window.location.href = `mailto:sobialbert08@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  // small interaction: subtle parallax on mouse move for blobs
+  const b1 = document.querySelector('.blob.b1');
+  const b2 = document.querySelector('.blob.b2');
+  document.addEventListener('mousemove', (e)=>{
+    const x = (e.clientX / window.innerWidth - 0.5) * 40;
+    const y = (e.clientY / window.innerHeight - 0.5) * 40;
+    if(b1) b1.style.transform = `translate(${x}px, ${y}px)`;
+    if(b2) b2.style.transform = `translate(${-x}px, ${-y}px)`;
+  });
+
+</script>
+</body>
+</html>
